@@ -10,7 +10,11 @@ import os
 
 LINE = "You hit snooze fourteen times yesterday, so this morning I hit snooze on myself \u2014 and honestly, best sleep I've had in years."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
+OUTPUT_PATH = "/output/entry.txt"
+
+# Create the output directory if it is missing, so the entry works on a
+# fresh machine instead of failing on the first write.
+os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
     f.write(LINE)
-os.chmod("/output/entry.txt", 0o644)
+os.chmod(OUTPUT_PATH, 0o644)
